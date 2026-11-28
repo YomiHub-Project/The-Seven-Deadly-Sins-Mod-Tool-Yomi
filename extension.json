@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "sds",
+  "version": "1.0.0",
+  "name": {
+    "vi": "The Seven Deadly Sins",
+    "en": "The Seven Deadly Sins"
+  },
+  "description": {
+    "vi": "Quản lý mod skin/asset (thay tệp, có sao lưu/khôi phục) cho The Seven Deadly Sins: Origin / Grand Cross (PC)",
+    "en": "Skin/asset mod manager (file replacement with backup/restore) for The Seven Deadly Sins: Origin / Grand Cross (PC)"
+  },
+  "minAppVersion": "0.0.4",
+  "repo": "YomiHub-Project/The-Seven-Deadly-Sins-Mod-Tool-Yomi",
+  "modType": "asset",
+  "importer": "NONE",
+  "package": {
+    "owner": "",
+    "repo": "",
+    "asset": ""
+  },
+  "xxmiLibs": false,
+  "exe": [
+    "7DS.exe",
+    "SevenDeadlySins.exe",
+    "7DS_Origin.exe"
+  ],
+  "exeAny": true,
+  "process": "7DS.exe",
+  "folderHints": [
+    "The Seven Deadly Sins Origin",
+    "The Seven Deadly Sins Grand Cross",
+    "Seven Deadly Sins",
+    "7DS"
+  ],
+  "inject": "none",
+  "accent": "#C9A227",
+  "fpsUnlock": false,
+  "search": {
+    "gamebanana": 24456,
+    "nexus": "",
+    "curseforge": 0
+  },
+  "steamAppIds": [],
+  "epicAppNames": []
+}
