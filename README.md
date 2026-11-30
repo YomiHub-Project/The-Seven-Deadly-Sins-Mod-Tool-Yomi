@@ -79,10 +79,15 @@ Sửa `extension.json` → tăng `version` → push lên `main` → cập nhật
 Mở issue hoặc pull request. Mọi thay đổi phải giữ nguyên tắc: chỉ mod hình ảnh, không gian lận, không đóng gói tài sản thương hiệu.
 
 ## ✍️ Tác giả / Authors <a name = "authors"></a>
-- [YomiHub-Project](https://github.com/YomiHub-Project) — Publisher: **Yomi-Project**
+- [YomiHub-Project](https://github.com/YomiHub-Project) — Publisher: **Yomi-Project** (extension, manifest, launcher).
+- Tác giả các dự án GitHub liên quan tới game này / Authors of the related GitHub projects:
+  - [freevps2021/The-Seven-Deadly-Sins-Datamining](https://github.com/freevps2021/The-Seven-Deadly-Sins-Datamining) — tác giả **freevps2021**, giấy phép Không có LICENSE (tham khảo: tham khảo cấu trúc tệp 7DS (đường dẫn mod asset))
+  - [teslabyte/GrandCrossTranslationApp](https://github.com/teslabyte/GrandCrossTranslationApp) — tác giả **teslabyte**, giấy phép Không có LICENSE (tham khảo)
+  - [drianopinheiro/The-Seven-Deadly-Sins](https://github.com/drianopinheiro/The-Seven-Deadly-Sins) — tác giả **drianopinheiro**, giấy phép MIT (tham khảo)
+- Danh sách đầy đủ (gồm trình quản lý mod, công cụ chung, phần mềm đi kèm, dự án không tích hợp và lý do): **[CREDITS.md](CREDITS.md)**.
 
 ## 🎉 Ghi nhận / Acknowledgements <a name = "acknowledgement"></a>
-- Tham khảo: teslabyte/GrandCrossTranslationApp, freevps2021/The-Seven-Deadly-Sins-Datamining, TwintailTeam/game-manifests; mô hình extension của Aniyomi / Mangayomi / Nekoyomi.
+- Mô hình extension: aniyomiorg/aniyomi, kodjodevf/mangayomi, Seguaz/Nekoyomi. Quản lý mod: SpectrumQT/XXMI-Launcher, SilvVF/HoyoModManagerGo, jpbhatt21 & uyujkk/Integrated Mod Manager, Nexus-Mods/NexusMods.App.
 - Tên, logo và nhãn hiệu game thuộc về chủ sở hữu tương ứng; dự án không liên kết với nhà phát hành.
 
 ## Giấy phép / License
