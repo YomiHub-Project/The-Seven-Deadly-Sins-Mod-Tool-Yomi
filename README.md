@@ -8,8 +8,8 @@
 <div align="center">
 
 [![Status](https://img.shields.io/badge/status-active-success.svg)]()
-[![Extension](https://img.shields.io/badge/extension-sds%201.0.2-blue.svg)](extension.json)
-[![Launcher](https://img.shields.io/badge/launcher-%E2%89%A5%200.0.4-orange.svg)](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases)
+[![Extension](https://img.shields.io/badge/extension-sds%201.1.0-blue.svg)](extension.json)
+[![Launcher](https://img.shields.io/badge/launcher-%E2%89%A5%200.1.0-orange.svg)](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
 </div>
@@ -22,6 +22,7 @@
 
 ## 📝 Mục lục / Table of Contents
 - [Giới thiệu / About](#about)
+- [Cấu trúc gói 0.1.0 / Package layout](#package)
 - [Bắt đầu / Getting Started](#getting_started)
 - [Sử dụng / Usage](#usage)
 - [Kiểm thử / Running the tests](#tests)
@@ -32,51 +33,66 @@
 - [Ghi nhận / Acknowledgements](#acknowledgement)
 
 ## 🧐 Giới thiệu / About <a name = "about"></a>
-Mỗi game trong Yomi-Game Mod Launcher là một *extension* (mô hình kho extension của Aniyomi / Mangayomi / Nekoyomi).
-Kho này chỉ chứa tệp mô tả `extension.json` (dữ liệu, **không có mã thực thi**). Từ launcher **0.0.5**, extension **không còn được nhúng sẵn**: launcher đọc danh sách từ website [Yomi-Website / game-mod](https://yomihub-project.github.io/Yomi-Website/game-mod/) rồi tải `extension.json` từ kho này.
+Mỗi game trong Yomi-Game Mod Launcher là một *extension* (mô hình kho extension của Aniyomi / Mangayomi / Nekoyomi). Extension **không nhúng sẵn** trong app: launcher đọc danh mục từ [Yomi-Website / game-mod](https://yomihub-project.github.io/Yomi-Website/game-mod/) rồi tải `extension.json` và các tệp dữ liệu từ kho này.
 
 | | |
 |---|---|
 | Mã extension | `sds` |
-| Phiên bản | `1.0.2` (cần launcher ≥ `0.0.4`) |
-| Kiểu mod | asset (thay tệp) |
+| Phiên bản | `1.1.0` (cần launcher ≥ `0.0.4`; gói dữ liệu dùng từ `0.1.0`) |
+| Kiểu mod | Mod asset (chép đè tệp game, có sao lưu) |
 | Tệp game | `7dsgc.exe`, `7DS.exe` |
-| Nguồn tìm mod | GameBanana (game id 24456); ModDB, ModWorkshop (tìm toàn trang theo tên game) |
+| Nguồn tìm mod | [GameBanana](https://gamebanana.com/games/24456) |
 
-- Skin Menu: chọn biến thể skin cho từng tệp.
 - Chỉ hỗ trợ **mod hình ảnh/skin**. Không có bot, macro, chỉnh bộ nhớ, vượt anti-cheat hay gian lận.
+
+## 📦 Cấu trúc gói 0.1.0 / Package layout <a name = "package"></a>
+| Thư mục | Nội dung |
+|---|---|
+| `extension.json` | mô tả game + `files[]` (đường dẫn, SHA-256, kích thước, URL ghim theo commit) + `code{}` |
+| `data/` | dữ liệu riêng game (bảng nhân vật, bảng sửa hash, bảng sửa mod…) và `menu_mods.json` (chuẩn Menu Mods 51 mục, giống hệt ở mọi extension) |
+| `src/windows/` | mã C++ riêng game (game này chỉ dùng engine chung của lõi app) — build lấy về theo `extensions.lock` |
+| `src/android/` | phần Kotlin riêng game cho app Android (khi có) |
+
+**Chống trùng lặp khi tải:** app lưu mỗi tệp đúng **một lần** trong kho nội dung theo SHA-256 (`Data\Extensions\store\<aa>\<sha256>`). Tệp đã có (cùng SHA-256, từ extension khác hoặc bản trước) không tải lại; cập nhật extension chỉ tải tệp đã đổi; gỡ extension chỉ xoá tệp không còn extension nào dùng.
+
+| Tệp | Vai trò | Kích thước | SHA-256 |
+|---|---|---|---|
+| `data/hashdb.tsv` | hashdb | 2,517 B | `7fa2a475314d…` |
+| `data/menu_mods.json` | menu | 2,520 B | `d7a21d0e29c1…` |
+
+Mã nguồn ghim: `YomiHub-Project/The-Seven-Deadly-Sins-Mod-Tool-Yomi@6f34055fc7`.
 
 ## 🏁 Bắt đầu / Getting Started <a name = "getting_started"></a>
 ### Yêu cầu / Prerequisites
-- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases/latest) ≥ `0.0.4` (Windows 7 SP1+ x86/x64, Windows 10+ ARM64, Linux qua Wine/Proton).
-- Đã cài The Seven Deadly Sins bản PC.
+- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases/latest) ≥ `0.1.0` (Windows 7 SP1+ x86/x64, Windows 10+ ARM64, Android 6.0+, Linux qua Wine/Proton).
+- Đã cài The Seven Deadly Sins.
 
 ### Cài đặt / Installing
-1. Mở launcher → **Cài đặt → Extension → Kho Extension** → chọn **The Seven Deadly Sins** → **Cài đặt** (hoặc **Cài tất cả extension chính thức**).
+1. Mở launcher → **Cài đặt → Extension → Kho Extension** → chọn **The Seven Deadly Sins** → **Cài đặt**.
 2. Hoặc **Thêm Repo Extension** → dán `YomiHub-Project/The-Seven-Deadly-Sins-Mod-Tool-Yomi` (hoặc link website `https://yomihub-project.github.io/Yomi-Website/game-mod/`).
 
 Open the launcher → **Settings → Extensions → Extension catalog** → **The Seven Deadly Sins** → **Install**, or **Add extension repo** → `YomiHub-Project/The-Seven-Deadly-Sins-Mod-Tool-Yomi`.
 
 ## 🎈 Sử dụng / Usage <a name="usage"></a>
-1. Chọn **The Seven Deadly Sins** ở thanh bên → **Tự dò** hoặc **Chọn tệp game**.
-2. **Nhập mod** (.zip/.7z/.rar/.tar/.gz/.xz/.cab/.iso, tệp chia phần, hoặc thư mục) hoặc **Tìm mod** trên các website ở trên.
-3. Bật/tắt mod, preset, Mod Menu/Skin Menu (chỉ đổi skin), **Chạy game**.
-4. Bật/tắt extension này: **Cài đặt → Extension** (game ẩn/hiện ở thanh bên, mod được giữ nguyên).
+1. Chọn **The Seven Deadly Sins** ở thanh bên → **Tự dò game** hoặc **Chọn file game**.
+2. **Nhập mod** (.zip/.7z/.rar/.tar/.gz/.xz/.cab/.iso, tệp chia phần, thư mục) hoặc **Tìm mod** ngay trong app (trình duyệt trong app trên Windows 10+/Android).
+3. Menu Mods 51 mục giống nhau ở mọi game: bật/tắt, preset, playlist, Mod Menu (Skin), sửa skin sau cập nhật game, kiểm tra cập nhật mod…
+4. Bật/tắt extension: **Cài đặt → Extension** (mod được giữ nguyên).
 
 > ⚠️ Mod có thể vi phạm điều khoản dịch vụ của game. Người dùng tự chịu rủi ro với tài khoản của mình.
 
 ## 🔧 Kiểm thử / Running the tests <a name = "tests"></a>
-Launcher kiểm tra `extension.json` khi cài (JSON hợp lệ, `id` an toàn, tên exe không chứa đường dẫn, `assetRoot`/`pakSubdir` không thoát khỏi thư mục game, `minAppVersion`). Kiểm thử tự động: `YomiGameModLauncher.exe --selftest --exit --ext-dir <thư mục chứa extension.json>`.
+Launcher kiểm tra `extension.json` khi cài (JSON hợp lệ, `id` an toàn, tên exe không chứa đường dẫn, `files[]`: đường dẫn tương đối an toàn, SHA-256 64 hex, URL https) và kiểm SHA-256 từng tệp sau khi tải. Kiểm thử tự động: `YomiGameModLauncher.exe --selftest --exit` (mục v10 + ExtStore).
 
 ## 🚀 Phát hành / Deployment <a name = "deployment"></a>
-Sửa `extension.json` → tăng `version` → push lên `main` → cập nhật số phiên bản trong `game-mod/extensions.json` của [Yomi-Website](https://github.com/YomiHub-Project/Yomi-Website). Launcher hiện **"Có bản cập nhật"** trong Cài đặt → Extension.
+Sửa `data/` hoặc `src/` → push → chạy `tools_src/make_ext_packages.py manifest` trong repo [Yomi-Game-Mode](https://github.com/YomiHub-Project/Yomi-Game-Mode) (ghi lại `files[]` theo commit mới, tăng `version`, cập nhật `extensions.lock` và danh mục Yomi-Website) → push. Launcher hiện **"Có bản cập nhật"**.
 
 ## ⛏️ Xây dựng bằng / Built Using <a name = "built_using"></a>
-- JSON (schema 1) — [Hướng dẫn tạo Extension](https://github.com/YomiHub-Project/Yomi-Game-Mode/blob/main/docs/EXTENSION_GUIDE.md)
-- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode) — C++17 / Win32 native
+- JSON — [Hướng dẫn tạo Extension](https://github.com/YomiHub-Project/Yomi-Game-Mode/blob/main/docs/EXTENSION_GUIDE.md)
+- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode) — C++17 / Win32 native (Windows), Kotlin / Jetpack Compose (Android)
 
 ## 🤝 Đóng góp / Contributing <a name = "contributing"></a>
-Mở issue hoặc pull request. Mọi thay đổi phải giữ nguyên tắc: chỉ mod hình ảnh, không gian lận, không đóng gói tài sản thương hiệu.
+Mở issue hoặc pull request. Giữ nguyên tắc: chỉ mod hình ảnh, không gian lận, không đóng gói tài sản thương hiệu.
 
 ## ✍️ Tác giả / Authors <a name = "authors"></a>
 - [YomiHub-Project](https://github.com/YomiHub-Project) — Publisher: **Yomi-Project** (extension, manifest, launcher).
@@ -84,10 +100,11 @@ Mở issue hoặc pull request. Mọi thay đổi phải giữ nguyên tắc: ch
   - [freevps2021/The-Seven-Deadly-Sins-Datamining](https://github.com/freevps2021/The-Seven-Deadly-Sins-Datamining) — tác giả **freevps2021**, giấy phép Không có LICENSE (tham khảo: tham khảo cấu trúc tệp 7DS (đường dẫn mod asset))
   - [teslabyte/GrandCrossTranslationApp](https://github.com/teslabyte/GrandCrossTranslationApp) — tác giả **teslabyte**, giấy phép Không có LICENSE (tham khảo)
   - [drianopinheiro/The-Seven-Deadly-Sins](https://github.com/drianopinheiro/The-Seven-Deadly-Sins) — tác giả **drianopinheiro**, giấy phép MIT (tham khảo)
-- Danh sách đầy đủ (gồm trình quản lý mod, công cụ chung, phần mềm đi kèm, dự án không tích hợp và lý do): **[CREDITS.md](CREDITS.md)**.
+- Danh sách đầy đủ (gồm dự án không tích hợp và lý do): **[CREDITS.md](CREDITS.md)**.
 
 ## 🎉 Ghi nhận / Acknowledgements <a name = "acknowledgement"></a>
 - Mô hình extension: aniyomiorg/aniyomi, kodjodevf/mangayomi, Seguaz/Nekoyomi. Quản lý mod: SpectrumQT/XXMI-Launcher, SilvVF/HoyoModManagerGo, jpbhatt21 & uyujkk/Integrated Mod Manager, Nexus-Mods/NexusMods.App.
+- Website: [Yomi-Website](https://yomihub-project.github.io/Yomi-Website/game-mod/) · [Tải về](https://yomihub-project.github.io/Yomi-Website/game-mod/download.html) · [Hướng dẫn](https://yomihub-project.github.io/Yomi-Website/game-mod/guide.html).
 - Tên, logo và nhãn hiệu game thuộc về chủ sở hữu tương ứng; dự án không liên kết với nhà phát hành.
 
 ## Giấy phép / License
